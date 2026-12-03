@@ -6,11 +6,15 @@ name: Mirror signed feeds
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
-
-permissions:
-  contents: write
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'assets/logo.svg'
+      - '.github/feed-mirror/**'
+      - '.github/workflows/feed-mirror.yml'
 
 concurrency:
   group: feed-mirror
@@ -20,6 +24,8 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,3 +57,32 @@ jobs:
           git add -A
           git commit -q -m "Signed feeds as of $(date -u +%FT%TZ)"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" feed
+
+  pages:
+    name: Publish the proxy catalog
+    if: github.ref == 'refs/heads/main'
+    needs: mirror
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build from the signed mirror
+        run: |
+          git fetch --depth=1 origin refs/heads/feed
+          git show FETCH_HEAD:proxies.json > "$RUNNER_TEMP/proxies.json"
+          node .github/feed-mirror/build-pages.mjs "$RUNNER_TEMP/proxies.json"
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy

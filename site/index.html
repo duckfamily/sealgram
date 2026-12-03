@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10101a">
+    <meta name="description" content="Список MTProto-прокси с добавлением в Telegram в одно нажатие.">
+    <title>Прокси для Telegram · Sealgram</title>
+    <link rel="icon" href="./logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="https://github.com/duckfamily/sealgram">
+        <img src="./logo.svg" alt="" width="28" height="28">
+        Sealgram
+      </a>
+    </header>
+
+    <main class="page">
+      <div class="intro">
+        <h1>Прокси для <span>Telegram</span></h1>
+        <p>Выберите прокси и подтвердите подключение в Telegram.</p>
+      </div>
+
+      <section id="catalog" aria-label="Список MTProto-прокси">
+        <div class="catalog-header" id="catalog-header" hidden>
+          <h2>MTProto-прокси</h2>
+          <div class="freshness">Обновлено <time id="updated"></time></div>
+        </div>
+        <p id="status" class="status" role="status" hidden></p>
+        <noscript><p class="status">Для загрузки списка включите JavaScript.</p></noscript>
+        <ul id="proxies" class="proxy-list" hidden></ul>
+        <button id="more" class="more secondary" type="button" hidden>Показать ещё</button>
+        <button id="retry" class="more secondary" type="button" hidden>Обновить список</button>
+      </section>
+    </main>
+
+    <template id="proxy-template">
+      <li class="proxy">
+        <div class="details">
+          <span class="address"></span>
+          <span class="posted">Опубликован <time></time></span>
+        </div>
+        <div class="actions">
+          <a class="connect">Добавить в Telegram</a>
+          <button class="copy secondary" type="button">Скопировать ссылку</button>
+        </div>
+        <input class="copy-field" type="text" aria-label="Ссылка для копирования" readonly hidden>
+      </li>
+    </template>
+  </body>
+</html>

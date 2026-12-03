@@ -13,6 +13,8 @@
 
 ### [⬇️ Windows](https://github.com/duckfamily/sealgram/releases/latest) &nbsp;·&nbsp; [⬇️ Android](https://github.com/duckfamily/sealgram/releases/tag/android-v1.0.1)
 
+[Прокси для Telegram](https://duckfamily.github.io/sealgram/)
+
 </div>
 
 ---
