@@ -11,7 +11,7 @@
 [![Android](https://img.shields.io/badge/Android-5.0%2B-6D4AFF?style=for-the-badge&logo=android&logoColor=white)](#-android)
 [![Канал](https://img.shields.io/badge/Telegram-@SealgramTPM-6D4AFF?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/SealgramTPM)
 
-### [⬇️ Windows](https://github.com/duckfamily/sealgram/releases/latest) &nbsp;·&nbsp; [⬇️ Android](https://github.com/duckfamily/sealgram/releases/tag/android-v1.0.1)
+### [⬇️ Windows](https://github.com/duckfamily/sealgram/releases/latest) &nbsp;·&nbsp; [⬇️ Android](https://github.com/duckfamily/sealgram/releases/tag/android-v1.0.3)
 
 [Прокси для Telegram](https://duckfamily.github.io/sealgram/)
 
@@ -151,7 +151,7 @@
 
 ### 🤖 Android
 
-1. Скачай `Sealgram-*.apk` со страницы [Android-релиза](https://github.com/duckfamily/sealgram/releases/tag/android-v1.0.1).
+1. Скачай `Sealgram-*.apk` со страницы [Android-релиза](https://github.com/duckfamily/sealgram/releases/tag/android-v1.0.3).
 2. Открой файл и разреши установку из неизвестных источников.
 3. Войди в аккаунт. Прокси подключится сам, как и на компьютере.
 
