@@ -29,6 +29,10 @@
           <h2>MTProto-прокси</h2>
           <div class="freshness">Обновлено <time id="updated"></time></div>
         </div>
+        <label id="network-picker" class="network-picker" hidden>
+          Примерный город и оператор
+          <select id="network"><option value="">Все сети</option></select>
+        </label>
         <p id="status" class="status" role="status" hidden></p>
         <noscript><p class="status">Для загрузки списка включите JavaScript.</p></noscript>
         <ul id="proxies" class="proxy-list" hidden></ul>
@@ -41,6 +45,7 @@
       <li class="proxy">
         <div class="details">
           <span class="address"></span>
+          <span class="checks"></span>
           <span class="posted">Опубликован <time></time></span>
         </div>
         <div class="actions">

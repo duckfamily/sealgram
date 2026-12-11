@@ -24,7 +24,7 @@ body {
   background: radial-gradient(ellipse at 70% 0, #241d3f 0, transparent 32rem);
 }
 
-button, input {
+button, input, select {
   font: inherit;
 }
 
@@ -99,13 +99,32 @@ h2 {
   font-weight: 675;
 }
 
-.freshness, .posted {
+.freshness, .posted, .checks, .network-picker {
   color: var(--muted);
   font-size: .875rem;
 }
 
 .freshness time {
   white-space: nowrap;
+}
+
+.network-picker {
+  display: grid;
+  gap: .3rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: .85rem;
+}
+
+.network-picker select {
+  min-width: 10rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: .4rem .65rem;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .55rem;
 }
 
 .proxy-list {
